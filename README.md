@@ -52,41 +52,6 @@ El servicio `FirebaseService` (`lib/services/firebase_service.dart`) conecta la 
 
 ---
 
-## Estructura del proyecto
-
-```text
-lib/
-├── main.dart
-├── config/
-│   ├── router/app_router.dart
-│   └── theme/app_theme.dart
-├── models/
-│   ├── carta.dart
-│   └── partida.dart
-├── services/
-│   └── firebase_service.dart
-└── presentation/
-    ├── screens/
-    │   ├── splash_screen.dart
-    │   ├── onboarding_screen.dart
-    │   ├── home_screen.dart
-    │   ├── juego_screen.dart
-    │   ├── ranking_screen.dart
-    │   └── mas_screen.dart
-    └── widgets/
-        └── carta_widget.dart
-assets/
-└── images/
-    ├── reverso.png
-    ├── intro1.png .. intro3.png
-    └── pistola.png, fusil.png, subfusil.png, franco.png, escopeta.png,
-        revolver.png, ametralladora.png, lanzacohetes.png, granada.png, cuchillo.png
-test/
-└── juego_test.dart
-```
-
----
-
 ## Cómo ejecutar y probar
 
 ```bash
