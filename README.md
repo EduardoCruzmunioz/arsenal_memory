@@ -14,20 +14,15 @@ Juego de parejas (4x5 cartas / 10 parejas) desarrollado en **Flutter** como prá
    - Si **no coinciden**, permanecen visibles 800 ms (con el tablero bloqueado para evitar destapar una tercera carta) y vuelven a darse la vuelta.
 5. **Fin de partida y ranking**: al encontrar las 10 parejas aparece el diálogo con los intentos totales, se guarda la partida en Firebase y puedes volver a jugar o consultar el **Ranking**, ordenado de menos a más intentos.
 
-```mermaid
-flowchart TD
-  Inicio["Abrir app (1s)"] --> Tutorial["Tutorial (3 pasos o Saltar)"]
-  Tutorial --> Menu["Menú principal"]
-  Menu -->|Jugar| Nombre["Introducir nombre válido"]
-  Nombre --> Tablero["Tablero 4x5 barajado (20 cartas)"]
-  Tablero --> Turno["Destapar 2 cartas (+1 intento)"]
-  Turno -->|Pareja| Quedan["Quedan boca arriba"]
-  Turno -->|Distintas| Espera["Se ven 800 ms y se ocultan"]
-  Espera --> Tablero
-  Quedan -->|Faltan parejas| Tablero
-  Quedan -->|10 parejas| Fin["Diálogo de victoria + Guardar en Firebase"]
-  Fin --> Ranking["Ver Ranking (menos a más intentos)"]
-```
+### Capturas de la aplicación
+
+| Tutorial | Menú principal | Nombre del jugador |
+| :---: | :---: | :---: |
+| <img src="screenshots/01_onboarding.png" width="220" alt="Tutorial" /> | <img src="screenshots/02_home.png" width="220" alt="Menú principal" /> | <img src="screenshots/03_nombre.png" width="220" alt="Nombre del jugador" /> |
+
+| Tablero de juego | Ranking | Más |
+| :---: | :---: | :---: |
+| <img src="screenshots/04_tablero.png" width="220" alt="Tablero de juego" /> | <img src="screenshots/05_ranking.png" width="220" alt="Ranking" /> | <img src="screenshots/06_mas.png" width="220" alt="Más" /> |
 
 ---
 
