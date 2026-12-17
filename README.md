@@ -4,17 +4,29 @@ Juego de parejas (4x5 cartas / 10 parejas) desarrollado en **Flutter** como prá
 
 ---
 
-## Flujo de navegación
+## Cómo funciona la app
+
+1. **Inicio**: al abrir la app aparece la pantalla de carga durante 1 segundo y pasa al tutorial de 3 páginas, donde puedes deslizar para ver las reglas o pulsar **Saltar**.
+2. **Menú principal**: desde la pantalla principal puedes ir a **Jugar**, consultar el **Ranking**, repetir el **Tutorial** o ver la pantalla **Más**.
+3. **Nombre y tablero**: al pulsar **Jugar**, la app pide tu nombre (validando que tenga al menos 2 caracteres) y genera un tablero de 20 cartas boca abajo y barajadas al azar.
+4. **Turnos**: destapas dos cartas en cada intento:
+   - Si **coinciden**, quedan boca arriba con borde verde.
+   - Si **no coinciden**, permanecen visibles 800 ms (con el tablero bloqueado para evitar destapar una tercera carta) y vuelven a darse la vuelta.
+5. **Fin de partida y ranking**: al encontrar las 10 parejas aparece el diálogo con los intentos totales, se guarda la partida en Firebase y puedes volver a jugar o consultar el **Ranking**, ordenado de menos a más intentos.
 
 ```mermaid
-flowchart LR
-  Splash["/ (SplashScreen)"] -->|1s| Onboarding["/onboarding (OnboardingScreen)"]
-  Onboarding -->|Saltar / Empezar| Home["/home (HomeScreen)"]
-  Home -->|Jugar| Juego["/juego (JuegoScreen)"]
-  Home -->|Ranking| Ranking["/ranking (RankingScreen)"]
-  Home -->|Tutorial| Onboarding
-  Home -->|Más| Mas["/mas (MasScreen)"]
-  Juego -->|Ver ranking| Ranking
+flowchart TD
+  Inicio["Abrir app (1s)"] --> Tutorial["Tutorial (3 pasos o Saltar)"]
+  Tutorial --> Menu["Menú principal"]
+  Menu -->|Jugar| Nombre["Introducir nombre válido"]
+  Nombre --> Tablero["Tablero 4x5 barajado (20 cartas)"]
+  Tablero --> Turno["Destapar 2 cartas (+1 intento)"]
+  Turno -->|Pareja| Quedan["Quedan boca arriba"]
+  Turno -->|Distintas| Espera["Se ven 800 ms y se ocultan"]
+  Espera --> Tablero
+  Quedan -->|Faltan parejas| Tablero
+  Quedan -->|10 parejas| Fin["Diálogo de victoria + Guardar en Firebase"]
+  Fin --> Ranking["Ver Ranking (menos a más intentos)"]
 ```
 
 ---
